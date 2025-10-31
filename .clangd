@@ -1,0 +1,20 @@
+# ~/iam/mario-cpp/.clangd
+
+CompileFlags:
+  # 'Remove' any compiler flags Clangd might assume by default
+  Remove: [ -Werror ]
+
+  # 'Add' the essential flags:
+  Add: [
+    # Specify the language standard (e.g., C++17, C++20, etc.)
+    -std=c++23,
+    
+    # Enable common warnings
+    # -Wall,
+    # -Wextra,
+  ]
+
+# Tells clangd to use 'compile_commands.json' if it exists.
+# We set this even if it doesn't exist yet, as it's good practice.
+# Note: For C++ projects, using clangd's YAML config is generally easier
+# than manually managing compile_flags.txt
