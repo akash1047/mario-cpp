@@ -1,0 +1,42 @@
+name: "Build mario!"
+
+on:
+  push:
+    branches: ["development"]
+  pull_request:
+    branches: ["development"]
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install cmake
+        uses: akash1047/install-cmake@v1
+
+      - name: Clone ninja build
+        uses: actions/checkout@v5
+        with:
+          repository: ninja-build/ninja
+
+      - name: Install ninja
+        run: |
+          cmake -Bbuild -DBUILD_TESTING=OFF
+          cmake --build build --parallel $(nproc)
+          sudo cmake --install build
+
+      - name: Install deps
+        run: |
+          sudo apt update
+          sudo apt upgrade -y
+          sudo apt install -y clang libgl1-mesa-dev libwayland-dev libxkbcommon-dev xorg-dev
+      #
+      - name: Checkout project
+        uses: actions/checkout@v5
+
+      - name: Configure cmake
+        run: cmake -S . -Bbuild -G Ninja -DCMAKE_CXX_COMPILER=$(which clang++) -DCMAKE_C_COMPILER=$(which clang)
+
+      - name: Build mario
+        run: cmake --build build --parallel $(nproc)
+
