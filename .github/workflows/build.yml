@@ -1,8 +1,10 @@
 name: "Build mario!"
 
 on:
-  push: ["development"]
-  pull_request: ["devevlopment"]
+  push:
+    branches: ["development"]
+  pull_request:
+    branches: ["development"]
 
 jobs:
   hello:
